@@ -38,6 +38,7 @@ jobs:
         run: echo "$GREETING"
 
   secret:
+    if: secrets.SHOP_PASSWORD != ''
     runs-on: ubuntu-latest
     steps:
       - name: Print the secret
