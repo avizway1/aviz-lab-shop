@@ -8,6 +8,7 @@ permissions:
 jobs:
   look:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, ubuntu-22.04, windows-latest]
     runs-on: ${{ matrix.os }}
