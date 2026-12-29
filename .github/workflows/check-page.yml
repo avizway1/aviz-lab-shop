@@ -1,0 +1,16 @@
+name: Check the page
+
+on: push
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say hello
+        run: echo "Hello from Aviz Mart"
+
+      - name: Get the files of the repository
+        uses: actions/checkout@v7
+
+      - name: List the files
+        run: ls -l
