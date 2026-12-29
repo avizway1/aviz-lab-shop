@@ -36,17 +36,3 @@ jobs:
     steps:
       - name: A job without an env
         run: echo "$GREETING"
-
-  secret:
-    if: secrets.SHOP_PASSWORD != ''
-    runs-on: ubuntu-latest
-    steps:
-      - name: Print the secret
-        env:
-          SHOP_PASSWORD: ${{ secrets.SHOP_PASSWORD }}
-        run: echo "The password is $SHOP_PASSWORD"
-
-      - name: Print it turned around
-        env:
-          SHOP_PASSWORD: ${{ secrets.SHOP_PASSWORD }}
-        run: echo "$SHOP_PASSWORD" | rev
