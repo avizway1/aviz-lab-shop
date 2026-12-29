@@ -1,0 +1,31 @@
+name: Look around
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  look:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-22.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      OS: ${{ matrix.os }}
+    steps:
+      - name: Get the files of the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Which system
+        run: |
+          echo "I am $OS, and RUNNER_OS says $RUNNER_OS"
+          nproc
+
+      - name: Check the page
+        run: |
+          grep -q "</html>" index.html
