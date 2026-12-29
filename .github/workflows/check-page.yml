@@ -3,14 +3,24 @@ name: Check the page
 on: push
 
 jobs:
-  look:
+  check:
     runs-on: ubuntu-latest
     steps:
-      - name: Say hello
-        run: echo "Hello from Aviz Mart"
-
       - name: Get the files of the repository
         uses: actions/checkout@v7
 
-      - name: List the files
-        run: ls -l
+      - name: The page must be there
+        run: |
+          if [ ! -f index.html ]; then
+            echo "index.html is missing"
+            exit 1
+          fi
+          echo "index.html is there"
+
+      - name: The page must have a title
+        run: |
+          if ! grep -q "<title>..*</title>" index.html; then
+            echo "index.html has no title"
+            exit 1
+          fi
+          grep "<title>" index.html
