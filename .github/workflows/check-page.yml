@@ -1,6 +1,8 @@
 name: Check the page
 
-on: push
+on:
+  push:
+  workflow_dispatch:
 
 jobs:
   check:
@@ -24,3 +26,11 @@ jobs:
             exit 1
           fi
           grep "<title>" index.html
+
+  announce:
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tell the team
+        run: echo "The page on main passed the check. It is ready for the shop."
