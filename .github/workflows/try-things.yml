@@ -2,6 +2,9 @@ name: Try things
 
 on: push
 
+permissions:
+  contents: read
+
 env:
   GREETING: Hello from the workflow
 
@@ -36,3 +39,38 @@ jobs:
     steps:
       - name: A job without an env
         run: echo "$GREETING"
+
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+    steps:
+      - name: Work out the version
+        id: ver
+        run: echo "version=1.0.$GITHUB_RUN_NUMBER" >> "$GITHUB_OUTPUT"
+
+      - name: Use it in the next step
+        run: echo "This is version ${{ steps.ver.outputs.version }}"
+
+      - name: Remember a value for the later steps
+        run: echo "BUILT_BY=$GITHUB_ACTOR" >> "$GITHUB_ENV"
+
+      - name: Read it in a later step
+        run: echo "Built by $BUILT_BY"
+
+      - name: Write the summary
+        run: |
+          echo "### Aviz Mart, version ${{ steps.ver.outputs.version }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| What | Value |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Shop | ${{ vars.SHOP_NAME }} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Branch | $GITHUB_REF_NAME |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Built by | $BUILT_BY |" >> "$GITHUB_STEP_SUMMARY"
+
+  label:
+    needs: version
+    runs-on: ubuntu-latest
+    steps:
+      - name: Use the version in another job
+        run: echo "The label says ${{ needs.version.outputs.version }}"
