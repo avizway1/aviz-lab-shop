@@ -2,15 +2,37 @@ name: Try things
 
 on: push
 
+env:
+  GREETING: Hello from the workflow
+
 jobs:
-  look:
+  values:
+    runs-on: ubuntu-latest
+    env:
+      GREETING: Hello from the job
+    steps:
+      - name: No env of its own
+        run: echo "$GREETING"
+
+      - name: An env of its own
+        env:
+          GREETING: Hello from the step
+        run: echo "$GREETING"
+
+      - name: A variable from Settings
+        run: echo "Welcome to ${{ vars.SHOP_NAME }}"
+
+      - name: Values that GitHub gives
+        run: |
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch:     $GITHUB_REF_NAME"
+          echo "Commit:     $GITHUB_SHA"
+          echo "Run number: $GITHUB_RUN_NUMBER"
+          echo "Started by: $GITHUB_ACTOR"
+          echo "Runner:     $RUNNER_OS"
+
+  other-job:
     runs-on: ubuntu-latest
     steps:
-      - name: Before the checkout
-        run: ls -a
-
-      - name: Get the files of the repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: After the checkout
-        run: ls -a
+      - name: A job without an env
+        run: echo "$GREETING"
