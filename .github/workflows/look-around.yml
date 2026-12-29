@@ -26,10 +26,6 @@ jobs:
           echo "I am $OS, and RUNNER_OS says $RUNNER_OS"
           nproc
 
-      - name: Fail on one system, on purpose
-        run: test "$OS" != "ubuntu-22.04"
-
       - name: Check the page
         run: |
           grep -q "</html>" index.html
-          sleep 45
