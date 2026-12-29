@@ -1,0 +1,16 @@
+name: Try things
+
+on: push
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Before the checkout
+        run: ls -a
+
+      - name: Get the files of the repository
+        uses: actions/checkout@v7
+
+      - name: After the checkout
+        run: ls -a
